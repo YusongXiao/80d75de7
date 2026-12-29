@@ -1,0 +1,83 @@
+{
+  "base_model_version": "v3_feedback",
+  "yolo": {
+    "pytorch_fp32_gpu": {
+      "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/yolo_best.pt",
+      "size_mb": 5.2,
+      "mAP50": 0.9905,
+      "mAP50_95": 0.8068,
+      "avg_latency_ms": 6.45,
+      "p95_latency_ms": 6.558
+    },
+    "pytorch_fp32_cpu": {
+      "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/yolo_best.pt",
+      "size_mb": 5.2,
+      "mAP50": 0.9905,
+      "mAP50_95": 0.8056,
+      "avg_latency_ms": 24.286,
+      "p95_latency_ms": 24.433
+    },
+    "onnx_fp32_cpu": {
+      "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/onnx_exports/yolo_fp32.onnx",
+      "size_mb": 9.35,
+      "mAP50": 0.9874,
+      "mAP50_95": 0.8004,
+      "avg_latency_ms": 12.846,
+      "p95_latency_ms": 12.91
+    },
+    "onnx_int8_cpu": {
+      "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/onnx_exports/yolo_int8.onnx",
+      "size_mb": 2.71,
+      "mAP50": 0.9742,
+      "mAP50_95": 0.7221,
+      "avg_latency_ms": 22.117,
+      "p95_latency_ms": 23.342
+    }
+  },
+  "ocr": {
+    "paddle_fp32_cpu": {
+      "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/ocr_best.pdparams",
+      "size_mb": 8.52,
+      "accuracy": 0.8222,
+      "cer": 0.0576,
+      "avg_latency_ms": 56.071,
+      "p95_latency_ms": 56.163
+    },
+    "onnx_fp32_cpu": {
+      "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/onnx_exports/ocr_fp32.onnx",
+      "size_mb": 8.55,
+      "accuracy": 0.8222,
+      "cer": 0.0576,
+      "avg_latency_ms": 2.986,
+      "p95_latency_ms": 3.0
+    },
+    "onnx_int8_cpu": {
+      "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/onnx_exports/ocr_int8.onnx",
+      "size_mb": 2.29,
+      "accuracy": 0.5833,
+      "cer": 0.2095,
+      "avg_latency_ms": 8.861,
+      "p95_latency_ms": 8.81
+    }
+  },
+  "end_to_end_cpu": {
+    "Native FP32 (CPU)": {
+      "total_size_mb": 13.72,
+      "e2e_latency_ms": 192.5,
+      "yolo_mAP50": 0.9905,
+      "ocr_accuracy": 0.8222
+    },
+    "ONNX FP32 (CPU)": {
+      "total_size_mb": 17.9,
+      "e2e_latency_ms": 21.8,
+      "yolo_mAP50": 0.9874,
+      "ocr_accuracy": 0.8222
+    },
+    "ONNX INT8 (CPU)": {
+      "total_size_mb": 5.0,
+      "e2e_latency_ms": 48.7,
+      "yolo_mAP50": 0.9742,
+      "ocr_accuracy": 0.5833
+    }
+  }
+}

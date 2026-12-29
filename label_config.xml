@@ -1,0 +1,12 @@
+<View>
+  <Header value="自然场景纸质小票关键字段预标注与复核"/>
+  <Image name="image" value="$image" zoom="true"/>
+  <RectangleLabels name="box" toName="image">
+    <Label value="date" background="#2563EB"/>
+    <Label value="total" background="#DC2626"/>
+    <Label value="order_id" background="#059669"/>
+  </RectangleLabels>
+  <TextArea name="transcription" toName="image" perRegion="true"
+            editable="true" displayMode="region-list" rows="1"
+            placeholder="模型预识别文本（标注员仅改错，无需全量重录）"/>
+</View>

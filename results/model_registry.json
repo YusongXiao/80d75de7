@@ -1,0 +1,982 @@
+{
+  "updated_at": "2026-12-18T15:56:41Z",
+  "models": {
+    "v0_cold": {
+      "model_version": "v0_cold",
+      "round": 0,
+      "strategy": "cold_start",
+      "created_at": "2026-12-18T15:40:33Z",
+      "reproducibility_triplet": {
+        "dataset_version": "v0_cold",
+        "dataset_fingerprint": "87b0c0cf7bc7987b95566df014b79e6b9477e4024909e80b2c5fcf95a461390f",
+        "train_config": {
+          "yolo": {
+            "base_weights": "weights/yolo26n.pt",
+            "epochs": 25,
+            "batch": 8,
+            "imgsz": 640,
+            "lr0": 0.002,
+            "seed": 42
+          },
+          "ocr": {
+            "base_weights": "en_PP-OCRv3_rec.pdparams",
+            "epochs": 5,
+            "batch": 32,
+            "lr": 0.0006,
+            "freeze_early_blocks": 6,
+            "seed": 42
+          }
+        },
+        "train_config_sha256": "0751b3ee360eae9417cf7ab0855e2c6720d6a1caf60e613c6e48943939bdcf63",
+        "code_version_git_commit": "169473ec6dc57382b9a2c106a4f52cbf558f9bf5"
+      },
+      "train_images": 24,
+      "train_conditions": {
+        "normal": 21,
+        "faded_blur": 1,
+        "shadow_lowlight": 1,
+        "tilt_skew": 1
+      },
+      "train_sources": {
+        "initial_self_collected": 24
+      },
+      "artifacts": {
+        "yolo_weights": "/root/Project/AISZU/Assignment/.workspace/models/v0_cold/yolo_best.pt",
+        "yolo_sha256": "d51b88dea4280c47a013be880ce009293b66377d4f08cbfa29ec196ca6f5d5a8",
+        "yolo_size_mb": 5.2,
+        "ocr_weights": "/root/Project/AISZU/Assignment/.workspace/models/v0_cold/ocr_best.pdparams",
+        "ocr_sha256": "d89b25889ed5cdff275be1895b6487ef3cf088736c2a7b30e8f9834b83048f1c",
+        "ocr_size_mb": 8.52,
+        "total_size_mb": 13.72
+      },
+      "val_metrics": {
+        "yolo_mAP50": 0.6309,
+        "yolo_mAP50_95": 0.3589,
+        "ocr_accuracy": 0.8611,
+        "ocr_cer": 0.0423
+      },
+      "locked_test_metrics": {
+        "yolo_mAP50": 0.5594,
+        "yolo_mAP50_95": 0.3043,
+        "yolo_precision": 0.5651,
+        "yolo_recall": 0.5578,
+        "yolo_latency_ms": 6.335,
+        "yolo_per_condition": {
+          "tilt_skew": {
+            "precision": 1.0,
+            "recall": 0.0889,
+            "f1": 0.1633,
+            "missed_boxes": 41,
+            "false_positives": 0,
+            "total_gt": 45
+          },
+          "shadow_lowlight": {
+            "precision": 0.7857,
+            "recall": 0.4889,
+            "f1": 0.6027,
+            "missed_boxes": 23,
+            "false_positives": 6,
+            "total_gt": 45
+          },
+          "normal": {
+            "precision": 0.913,
+            "recall": 0.4667,
+            "f1": 0.6176,
+            "missed_boxes": 24,
+            "false_positives": 2,
+            "total_gt": 45
+          },
+          "faded_blur": {
+            "precision": 0.9412,
+            "recall": 0.3556,
+            "f1": 0.5161,
+            "missed_boxes": 29,
+            "false_positives": 1,
+            "total_gt": 45
+          }
+        },
+        "ocr_accuracy": 0.8,
+        "ocr_cer": 0.0658,
+        "ocr_latency_ms": 56.021,
+        "ocr_per_condition": {
+          "tilt_skew": {
+            "accuracy": 0.2667,
+            "cer": 0.2494,
+            "samples": 45
+          },
+          "shadow_lowlight": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "normal": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "faded_blur": {
+            "accuracy": 0.9333,
+            "cer": 0.0127,
+            "samples": 45
+          }
+        },
+        "e2e_latency_ms": 174.4
+      },
+      "admission_gate": {
+        "admitted": true,
+        "reason": "冷启动基线版本，初始化上线"
+      }
+    },
+    "v1_feedback": {
+      "model_version": "v1_feedback",
+      "round": 1,
+      "strategy": "feedback_driven",
+      "created_at": "2026-12-18T15:42:45Z",
+      "reproducibility_triplet": {
+        "dataset_version": "v1_feedback",
+        "dataset_fingerprint": "194fcd9681440b91c26d736748956bb31ba546c3aec590de988b1ebd09d0fe0c",
+        "train_config": {
+          "yolo": {
+            "base_weights": "weights/yolo26n.pt",
+            "epochs": 25,
+            "batch": 8,
+            "imgsz": 640,
+            "lr0": 0.002,
+            "seed": 42
+          },
+          "ocr": {
+            "base_weights": "en_PP-OCRv3_rec.pdparams",
+            "epochs": 5,
+            "batch": 32,
+            "lr": 0.0006,
+            "freeze_early_blocks": 6,
+            "seed": 42
+          }
+        },
+        "train_config_sha256": "0751b3ee360eae9417cf7ab0855e2c6720d6a1caf60e613c6e48943939bdcf63",
+        "code_version_git_commit": "169473ec6dc57382b9a2c106a4f52cbf558f9bf5"
+      },
+      "train_images": 42,
+      "train_conditions": {
+        "normal": 29,
+        "faded_blur": 4,
+        "shadow_lowlight": 3,
+        "tilt_skew": 6
+      },
+      "train_sources": {
+        "initial_self_collected": 24,
+        "online_reflow_r1": 18
+      },
+      "artifacts": {
+        "yolo_weights": "/root/Project/AISZU/Assignment/.workspace/models/v1_feedback/yolo_best.pt",
+        "yolo_sha256": "a3e495f094701035efe04a222d5fc1ac425f5372b45e62cb090f2abee909b69f",
+        "yolo_size_mb": 5.2,
+        "ocr_weights": "/root/Project/AISZU/Assignment/.workspace/models/v1_feedback/ocr_best.pdparams",
+        "ocr_sha256": "7621fe570dce9dc0e651ded2b782591c4c0ed02a35bfa5694cef17fc5eb3b8cf",
+        "ocr_size_mb": 8.52,
+        "total_size_mb": 13.72
+      },
+      "val_metrics": {
+        "yolo_mAP50": 0.8703,
+        "yolo_mAP50_95": 0.7139,
+        "ocr_accuracy": 0.8611,
+        "ocr_cer": 0.0423
+      },
+      "locked_test_metrics": {
+        "yolo_mAP50": 0.8806,
+        "yolo_mAP50_95": 0.7197,
+        "yolo_precision": 0.8099,
+        "yolo_recall": 0.9104,
+        "yolo_latency_ms": 6.427,
+        "yolo_per_condition": {
+          "tilt_skew": {
+            "precision": 0.6056,
+            "recall": 0.9556,
+            "f1": 0.7414,
+            "missed_boxes": 2,
+            "false_positives": 28,
+            "total_gt": 45
+          },
+          "shadow_lowlight": {
+            "precision": 0.6338,
+            "recall": 1.0,
+            "f1": 0.7759,
+            "missed_boxes": 0,
+            "false_positives": 26,
+            "total_gt": 45
+          },
+          "normal": {
+            "precision": 0.6618,
+            "recall": 1.0,
+            "f1": 0.7965,
+            "missed_boxes": 0,
+            "false_positives": 23,
+            "total_gt": 45
+          },
+          "faded_blur": {
+            "precision": 0.6,
+            "recall": 1.0,
+            "f1": 0.75,
+            "missed_boxes": 0,
+            "false_positives": 30,
+            "total_gt": 45
+          }
+        },
+        "ocr_accuracy": 0.8,
+        "ocr_cer": 0.0658,
+        "ocr_latency_ms": 55.627,
+        "ocr_per_condition": {
+          "tilt_skew": {
+            "accuracy": 0.2667,
+            "cer": 0.2494,
+            "samples": 45
+          },
+          "shadow_lowlight": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "normal": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "faded_blur": {
+            "accuracy": 0.9333,
+            "cer": 0.0127,
+            "samples": 45
+          }
+        },
+        "e2e_latency_ms": 173.31
+      },
+      "admission_gate": {
+        "admitted": true,
+        "reason": "通过准入：Val 综合分 0.7460 -> 0.8657，无显著退化"
+      }
+    },
+    "v2_feedback": {
+      "model_version": "v2_feedback",
+      "round": 2,
+      "strategy": "feedback_driven",
+      "created_at": "2026-12-18T15:47:39Z",
+      "reproducibility_triplet": {
+        "dataset_version": "v2_feedback",
+        "dataset_fingerprint": "5d012f3de563901c2976c093d019002ba33797785d049e6c9fde6fc8b3be66d3",
+        "train_config": {
+          "yolo": {
+            "base_weights": "weights/yolo26n.pt",
+            "epochs": 25,
+            "batch": 8,
+            "imgsz": 640,
+            "lr0": 0.002,
+            "seed": 42
+          },
+          "ocr": {
+            "base_weights": "en_PP-OCRv3_rec.pdparams",
+            "epochs": 5,
+            "batch": 32,
+            "lr": 0.0006,
+            "freeze_early_blocks": 6,
+            "seed": 42
+          }
+        },
+        "train_config_sha256": "0751b3ee360eae9417cf7ab0855e2c6720d6a1caf60e613c6e48943939bdcf63",
+        "code_version_git_commit": "169473ec6dc57382b9a2c106a4f52cbf558f9bf5"
+      },
+      "train_images": 60,
+      "train_conditions": {
+        "normal": 30,
+        "faded_blur": 7,
+        "shadow_lowlight": 3,
+        "tilt_skew": 20
+      },
+      "train_sources": {
+        "initial_self_collected": 24,
+        "online_reflow_r1": 18,
+        "online_reflow_r2": 18
+      },
+      "artifacts": {
+        "yolo_weights": "/root/Project/AISZU/Assignment/.workspace/models/v2_feedback/yolo_best.pt",
+        "yolo_sha256": "8e5f8781074caf3af8cbc1ab8e9ef4636073b24a9eecb33e390dd018066a9638",
+        "yolo_size_mb": 5.2,
+        "ocr_weights": "/root/Project/AISZU/Assignment/.workspace/models/v2_feedback/ocr_best.pdparams",
+        "ocr_sha256": "b46529c89f08029dadd2d76a3e29850c2ec9b1467efea58db7eb755bdaec94e8",
+        "ocr_size_mb": 8.52,
+        "total_size_mb": 13.72
+      },
+      "val_metrics": {
+        "yolo_mAP50": 0.9251,
+        "yolo_mAP50_95": 0.774,
+        "ocr_accuracy": 0.8472,
+        "ocr_cer": 0.0392
+      },
+      "locked_test_metrics": {
+        "yolo_mAP50": 0.911,
+        "yolo_mAP50_95": 0.7478,
+        "yolo_precision": 0.8673,
+        "yolo_recall": 0.8656,
+        "yolo_latency_ms": 6.408,
+        "yolo_per_condition": {
+          "tilt_skew": {
+            "precision": 0.6716,
+            "recall": 1.0,
+            "f1": 0.8036,
+            "missed_boxes": 0,
+            "false_positives": 22,
+            "total_gt": 45
+          },
+          "shadow_lowlight": {
+            "precision": 0.6984,
+            "recall": 0.9778,
+            "f1": 0.8148,
+            "missed_boxes": 1,
+            "false_positives": 19,
+            "total_gt": 45
+          },
+          "normal": {
+            "precision": 0.6618,
+            "recall": 1.0,
+            "f1": 0.7965,
+            "missed_boxes": 0,
+            "false_positives": 23,
+            "total_gt": 45
+          },
+          "faded_blur": {
+            "precision": 0.6618,
+            "recall": 1.0,
+            "f1": 0.7965,
+            "missed_boxes": 0,
+            "false_positives": 23,
+            "total_gt": 45
+          }
+        },
+        "ocr_accuracy": 0.8056,
+        "ocr_cer": 0.0589,
+        "ocr_latency_ms": 55.632,
+        "ocr_per_condition": {
+          "tilt_skew": {
+            "accuracy": 0.2667,
+            "cer": 0.2292,
+            "samples": 45
+          },
+          "shadow_lowlight": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "normal": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "faded_blur": {
+            "accuracy": 0.9556,
+            "cer": 0.0051,
+            "samples": 45
+          }
+        },
+        "e2e_latency_ms": 173.3
+      },
+      "admission_gate": {
+        "admitted": true,
+        "reason": "通过准入：Val 综合分 0.8657 -> 0.8861，无显著退化"
+      }
+    },
+    "v3_feedback": {
+      "model_version": "v3_feedback",
+      "round": 3,
+      "strategy": "feedback_driven",
+      "created_at": "2026-12-18T15:53:17Z",
+      "reproducibility_triplet": {
+        "dataset_version": "v3_feedback",
+        "dataset_fingerprint": "1141a641bf83004c4732d90225edf61ab350622e62e82347f6ccdfe8220b7781",
+        "train_config": {
+          "yolo": {
+            "base_weights": "weights/yolo26n.pt",
+            "epochs": 25,
+            "batch": 8,
+            "imgsz": 640,
+            "lr0": 0.002,
+            "seed": 42
+          },
+          "ocr": {
+            "base_weights": "en_PP-OCRv3_rec.pdparams",
+            "epochs": 5,
+            "batch": 32,
+            "lr": 0.0006,
+            "freeze_early_blocks": 6,
+            "seed": 42
+          }
+        },
+        "train_config_sha256": "0751b3ee360eae9417cf7ab0855e2c6720d6a1caf60e613c6e48943939bdcf63",
+        "code_version_git_commit": "169473ec6dc57382b9a2c106a4f52cbf558f9bf5"
+      },
+      "train_images": 78,
+      "train_conditions": {
+        "normal": 39,
+        "faded_blur": 11,
+        "shadow_lowlight": 7,
+        "tilt_skew": 21
+      },
+      "train_sources": {
+        "initial_self_collected": 24,
+        "online_reflow_r1": 18,
+        "online_reflow_r2": 18,
+        "online_reflow_r3": 18
+      },
+      "artifacts": {
+        "yolo_weights": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/yolo_best.pt",
+        "yolo_sha256": "f8cea2afdf23178b3349a3823d98ebd8fa17ce512d41503762ad27562c41fea2",
+        "yolo_size_mb": 5.2,
+        "ocr_weights": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/ocr_best.pdparams",
+        "ocr_sha256": "f2f78e79f91254beeecd1c0536a6953d5f724c5f8431c20e9868471f1e47bec7",
+        "ocr_size_mb": 8.52,
+        "total_size_mb": 13.72
+      },
+      "val_metrics": {
+        "yolo_mAP50": 0.9911,
+        "yolo_mAP50_95": 0.8379,
+        "ocr_accuracy": 0.8472,
+        "ocr_cer": 0.0376
+      },
+      "locked_test_metrics": {
+        "yolo_mAP50": 0.9905,
+        "yolo_mAP50_95": 0.8048,
+        "yolo_precision": 0.9458,
+        "yolo_recall": 0.9833,
+        "yolo_latency_ms": 6.404,
+        "yolo_per_condition": {
+          "tilt_skew": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "missed_boxes": 0,
+            "false_positives": 9,
+            "total_gt": 45
+          },
+          "shadow_lowlight": {
+            "precision": 0.8654,
+            "recall": 1.0,
+            "f1": 0.9278,
+            "missed_boxes": 0,
+            "false_positives": 7,
+            "total_gt": 45
+          },
+          "normal": {
+            "precision": 0.8824,
+            "recall": 1.0,
+            "f1": 0.9375,
+            "missed_boxes": 0,
+            "false_positives": 6,
+            "total_gt": 45
+          },
+          "faded_blur": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "missed_boxes": 0,
+            "false_positives": 9,
+            "total_gt": 45
+          }
+        },
+        "ocr_accuracy": 0.8222,
+        "ocr_cer": 0.0576,
+        "ocr_latency_ms": 56.088,
+        "ocr_per_condition": {
+          "tilt_skew": {
+            "accuracy": 0.3333,
+            "cer": 0.2242,
+            "samples": 45
+          },
+          "shadow_lowlight": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "normal": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "faded_blur": {
+            "accuracy": 0.9556,
+            "cer": 0.0051,
+            "samples": 45
+          }
+        },
+        "e2e_latency_ms": 174.67
+      },
+      "admission_gate": {
+        "admitted": true,
+        "reason": "通过准入：Val 综合分 0.8861 -> 0.9191，无显著退化"
+      }
+    },
+    "v1_random": {
+      "model_version": "v1_random",
+      "round": 1,
+      "strategy": "random_control",
+      "created_at": "2026-12-18T15:44:42Z",
+      "reproducibility_triplet": {
+        "dataset_version": "v1_random",
+        "dataset_fingerprint": "e04b7c7969751721abdee2cbe8fac685fde76314d5023c1c4a8fc3bad4a273ac",
+        "train_config": {
+          "yolo": {
+            "base_weights": "weights/yolo26n.pt",
+            "epochs": 25,
+            "batch": 8,
+            "imgsz": 640,
+            "lr0": 0.002,
+            "seed": 42
+          },
+          "ocr": {
+            "base_weights": "en_PP-OCRv3_rec.pdparams",
+            "epochs": 5,
+            "batch": 32,
+            "lr": 0.0006,
+            "freeze_early_blocks": 6,
+            "seed": 42
+          }
+        },
+        "train_config_sha256": "0751b3ee360eae9417cf7ab0855e2c6720d6a1caf60e613c6e48943939bdcf63",
+        "code_version_git_commit": "169473ec6dc57382b9a2c106a4f52cbf558f9bf5"
+      },
+      "train_images": 42,
+      "train_conditions": {
+        "normal": 31,
+        "faded_blur": 4,
+        "shadow_lowlight": 2,
+        "tilt_skew": 5
+      },
+      "train_sources": {
+        "initial_self_collected": 24,
+        "random_pool_r1": 18
+      },
+      "artifacts": {
+        "yolo_weights": "/root/Project/AISZU/Assignment/.workspace/models/v1_random/yolo_best.pt",
+        "yolo_sha256": "928148a09fec78974763797751741bc100054320516f69cf9540d6d35d522c37",
+        "yolo_size_mb": 5.2,
+        "ocr_weights": "/root/Project/AISZU/Assignment/.workspace/models/v1_random/ocr_best.pdparams",
+        "ocr_sha256": "031e01d1329dd03071b543aa49067c1c86ae88b5af4cf81903210ada7fbf305b",
+        "ocr_size_mb": 8.52,
+        "total_size_mb": 13.72
+      },
+      "val_metrics": {
+        "yolo_mAP50": 0.8609,
+        "yolo_mAP50_95": 0.6466,
+        "ocr_accuracy": 0.8472,
+        "ocr_cer": 0.0423
+      },
+      "locked_test_metrics": {
+        "yolo_mAP50": 0.8447,
+        "yolo_mAP50_95": 0.6182,
+        "yolo_precision": 0.76,
+        "yolo_recall": 0.8723,
+        "yolo_latency_ms": 6.417,
+        "yolo_per_condition": {
+          "tilt_skew": {
+            "precision": 0.6949,
+            "recall": 0.9111,
+            "f1": 0.7885,
+            "missed_boxes": 4,
+            "false_positives": 18,
+            "total_gt": 45
+          },
+          "shadow_lowlight": {
+            "precision": 0.6818,
+            "recall": 1.0,
+            "f1": 0.8108,
+            "missed_boxes": 0,
+            "false_positives": 21,
+            "total_gt": 45
+          },
+          "normal": {
+            "precision": 0.6522,
+            "recall": 1.0,
+            "f1": 0.7895,
+            "missed_boxes": 0,
+            "false_positives": 24,
+            "total_gt": 45
+          },
+          "faded_blur": {
+            "precision": 0.6923,
+            "recall": 1.0,
+            "f1": 0.8182,
+            "missed_boxes": 0,
+            "false_positives": 20,
+            "total_gt": 45
+          }
+        },
+        "ocr_accuracy": 0.7889,
+        "ocr_cer": 0.0658,
+        "ocr_latency_ms": 55.771,
+        "ocr_per_condition": {
+          "tilt_skew": {
+            "accuracy": 0.2222,
+            "cer": 0.2494,
+            "samples": 45
+          },
+          "shadow_lowlight": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "normal": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "faded_blur": {
+            "accuracy": 0.9333,
+            "cer": 0.0127,
+            "samples": 45
+          }
+        },
+        "e2e_latency_ms": 173.73
+      },
+      "admission_gate": {
+        "admitted": true,
+        "reason": "通过准入：Val 综合分 0.7460 -> 0.8540，无显著退化"
+      }
+    },
+    "v2_random": {
+      "model_version": "v2_random",
+      "round": 2,
+      "strategy": "random_control",
+      "created_at": "2026-12-18T15:50:02Z",
+      "reproducibility_triplet": {
+        "dataset_version": "v2_random",
+        "dataset_fingerprint": "703af8e0dc52383f440b9181f29964f94bbc3392e7a9bd51a7691fadcb0c8288",
+        "train_config": {
+          "yolo": {
+            "base_weights": "weights/yolo26n.pt",
+            "epochs": 25,
+            "batch": 8,
+            "imgsz": 640,
+            "lr0": 0.002,
+            "seed": 42
+          },
+          "ocr": {
+            "base_weights": "en_PP-OCRv3_rec.pdparams",
+            "epochs": 5,
+            "batch": 32,
+            "lr": 0.0006,
+            "freeze_early_blocks": 6,
+            "seed": 42
+          }
+        },
+        "train_config_sha256": "0751b3ee360eae9417cf7ab0855e2c6720d6a1caf60e613c6e48943939bdcf63",
+        "code_version_git_commit": "169473ec6dc57382b9a2c106a4f52cbf558f9bf5"
+      },
+      "train_images": 60,
+      "train_conditions": {
+        "normal": 44,
+        "faded_blur": 6,
+        "shadow_lowlight": 3,
+        "tilt_skew": 7
+      },
+      "train_sources": {
+        "initial_self_collected": 24,
+        "random_pool_r1": 18,
+        "random_pool_r2": 18
+      },
+      "artifacts": {
+        "yolo_weights": "/root/Project/AISZU/Assignment/.workspace/models/v2_random/yolo_best.pt",
+        "yolo_sha256": "3c56c010d84040b4636ebae6b95b929c54528c4fc1f9512fc141dde0d1ff6d25",
+        "yolo_size_mb": 5.2,
+        "ocr_weights": "/root/Project/AISZU/Assignment/.workspace/models/v2_random/ocr_best.pdparams",
+        "ocr_sha256": "a2488d1526c2bddd2965d6c0fe112f75813b29555593c107a4bb2fdc0cb91ea5",
+        "ocr_size_mb": 8.52,
+        "total_size_mb": 13.72
+      },
+      "val_metrics": {
+        "yolo_mAP50": 0.9506,
+        "yolo_mAP50_95": 0.7715,
+        "ocr_accuracy": 0.8611,
+        "ocr_cer": 0.0423
+      },
+      "locked_test_metrics": {
+        "yolo_mAP50": 0.9712,
+        "yolo_mAP50_95": 0.7706,
+        "yolo_precision": 0.8952,
+        "yolo_recall": 0.9504,
+        "yolo_latency_ms": 6.403,
+        "yolo_per_condition": {
+          "tilt_skew": {
+            "precision": 0.7069,
+            "recall": 0.9111,
+            "f1": 0.7961,
+            "missed_boxes": 4,
+            "false_positives": 17,
+            "total_gt": 45
+          },
+          "shadow_lowlight": {
+            "precision": 0.8431,
+            "recall": 0.9556,
+            "f1": 0.8958,
+            "missed_boxes": 2,
+            "false_positives": 8,
+            "total_gt": 45
+          },
+          "normal": {
+            "precision": 0.9167,
+            "recall": 0.9778,
+            "f1": 0.9462,
+            "missed_boxes": 1,
+            "false_positives": 4,
+            "total_gt": 45
+          },
+          "faded_blur": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "missed_boxes": 0,
+            "false_positives": 9,
+            "total_gt": 45
+          }
+        },
+        "ocr_accuracy": 0.8,
+        "ocr_cer": 0.0658,
+        "ocr_latency_ms": 56.297,
+        "ocr_per_condition": {
+          "tilt_skew": {
+            "accuracy": 0.2667,
+            "cer": 0.2494,
+            "samples": 45
+          },
+          "shadow_lowlight": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "normal": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "faded_blur": {
+            "accuracy": 0.9333,
+            "cer": 0.0127,
+            "samples": 45
+          }
+        },
+        "e2e_latency_ms": 175.29
+      },
+      "admission_gate": {
+        "admitted": true,
+        "reason": "通过准入：Val 综合分 0.8540 -> 0.9059，无显著退化"
+      }
+    },
+    "v3_random": {
+      "model_version": "v3_random",
+      "round": 3,
+      "strategy": "random_control",
+      "created_at": "2026-12-18T15:56:04Z",
+      "reproducibility_triplet": {
+        "dataset_version": "v3_random",
+        "dataset_fingerprint": "3ff456c1643f593849d7a35a50e473b9d3325202764dcabefd1ec3a25d0f900e",
+        "train_config": {
+          "yolo": {
+            "base_weights": "weights/yolo26n.pt",
+            "epochs": 25,
+            "batch": 8,
+            "imgsz": 640,
+            "lr0": 0.002,
+            "seed": 42
+          },
+          "ocr": {
+            "base_weights": "en_PP-OCRv3_rec.pdparams",
+            "epochs": 5,
+            "batch": 32,
+            "lr": 0.0006,
+            "freeze_early_blocks": 6,
+            "seed": 42
+          }
+        },
+        "train_config_sha256": "0751b3ee360eae9417cf7ab0855e2c6720d6a1caf60e613c6e48943939bdcf63",
+        "code_version_git_commit": "169473ec6dc57382b9a2c106a4f52cbf558f9bf5"
+      },
+      "train_images": 78,
+      "train_conditions": {
+        "normal": 60,
+        "faded_blur": 6,
+        "shadow_lowlight": 4,
+        "tilt_skew": 8
+      },
+      "train_sources": {
+        "initial_self_collected": 24,
+        "random_pool_r1": 18,
+        "random_pool_r2": 18,
+        "random_pool_r3": 18
+      },
+      "artifacts": {
+        "yolo_weights": "/root/Project/AISZU/Assignment/.workspace/models/v3_random/yolo_best.pt",
+        "yolo_sha256": "aef106c24d6c44528de66f3a69f67a96681533c52ef4c300485c629cd89df406",
+        "yolo_size_mb": 5.2,
+        "ocr_weights": "/root/Project/AISZU/Assignment/.workspace/models/v3_random/ocr_best.pdparams",
+        "ocr_sha256": "5799ac03def085a50d0ab6d9923a0612cb4d35a862813bbc1b46310453b4f323",
+        "ocr_size_mb": 8.52,
+        "total_size_mb": 13.72
+      },
+      "val_metrics": {
+        "yolo_mAP50": 0.9925,
+        "yolo_mAP50_95": 0.8115,
+        "ocr_accuracy": 0.8056,
+        "ocr_cer": 0.0423
+      },
+      "locked_test_metrics": {
+        "yolo_mAP50": 0.9905,
+        "yolo_mAP50_95": 0.7949,
+        "yolo_precision": 0.966,
+        "yolo_recall": 0.9519,
+        "yolo_latency_ms": 6.419,
+        "yolo_per_condition": {
+          "tilt_skew": {
+            "precision": 0.8958,
+            "recall": 0.9556,
+            "f1": 0.9247,
+            "missed_boxes": 2,
+            "false_positives": 5,
+            "total_gt": 45
+          },
+          "shadow_lowlight": {
+            "precision": 1.0,
+            "recall": 0.9111,
+            "f1": 0.9535,
+            "missed_boxes": 4,
+            "false_positives": 0,
+            "total_gt": 45
+          },
+          "normal": {
+            "precision": 0.9362,
+            "recall": 0.9778,
+            "f1": 0.9565,
+            "missed_boxes": 1,
+            "false_positives": 3,
+            "total_gt": 45
+          },
+          "faded_blur": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9474,
+            "missed_boxes": 0,
+            "false_positives": 5,
+            "total_gt": 45
+          }
+        },
+        "ocr_accuracy": 0.7778,
+        "ocr_cer": 0.0728,
+        "ocr_latency_ms": 55.532,
+        "ocr_per_condition": {
+          "tilt_skew": {
+            "accuracy": 0.2,
+            "cer": 0.2796,
+            "samples": 45
+          },
+          "shadow_lowlight": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "normal": {
+            "accuracy": 1.0,
+            "cer": 0.0,
+            "samples": 45
+          },
+          "faded_blur": {
+            "accuracy": 0.9111,
+            "cer": 0.0102,
+            "samples": 45
+          }
+        },
+        "e2e_latency_ms": 173.02
+      },
+      "admission_gate": {
+        "admitted": false,
+        "reason": "未达准入：Val 综合分 0.8991 vs 当前基线 0.9059"
+      }
+    }
+  },
+  "lightweight_exports": {
+    "base_model_version": "v3_feedback",
+    "yolo": {
+      "pytorch_fp32_gpu": {
+        "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/yolo_best.pt",
+        "size_mb": 5.2,
+        "mAP50": 0.9905,
+        "mAP50_95": 0.8068,
+        "avg_latency_ms": 6.45,
+        "p95_latency_ms": 6.558
+      },
+      "pytorch_fp32_cpu": {
+        "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/yolo_best.pt",
+        "size_mb": 5.2,
+        "mAP50": 0.9905,
+        "mAP50_95": 0.8056,
+        "avg_latency_ms": 24.286,
+        "p95_latency_ms": 24.433
+      },
+      "onnx_fp32_cpu": {
+        "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/onnx_exports/yolo_fp32.onnx",
+        "size_mb": 9.35,
+        "mAP50": 0.9874,
+        "mAP50_95": 0.8004,
+        "avg_latency_ms": 12.846,
+        "p95_latency_ms": 12.91
+      },
+      "onnx_int8_cpu": {
+        "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/onnx_exports/yolo_int8.onnx",
+        "size_mb": 2.71,
+        "mAP50": 0.9742,
+        "mAP50_95": 0.7221,
+        "avg_latency_ms": 22.117,
+        "p95_latency_ms": 23.342
+      }
+    },
+    "ocr": {
+      "paddle_fp32_cpu": {
+        "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/ocr_best.pdparams",
+        "size_mb": 8.52,
+        "accuracy": 0.8222,
+        "cer": 0.0576,
+        "avg_latency_ms": 56.071,
+        "p95_latency_ms": 56.163
+      },
+      "onnx_fp32_cpu": {
+        "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/onnx_exports/ocr_fp32.onnx",
+        "size_mb": 8.55,
+        "accuracy": 0.8222,
+        "cer": 0.0576,
+        "avg_latency_ms": 2.986,
+        "p95_latency_ms": 3.0
+      },
+      "onnx_int8_cpu": {
+        "path": "/root/Project/AISZU/Assignment/.workspace/models/v3_feedback/onnx_exports/ocr_int8.onnx",
+        "size_mb": 2.29,
+        "accuracy": 0.5833,
+        "cer": 0.2095,
+        "avg_latency_ms": 8.861,
+        "p95_latency_ms": 8.81
+      }
+    },
+    "end_to_end_cpu": {
+      "Native FP32 (CPU)": {
+        "total_size_mb": 13.72,
+        "e2e_latency_ms": 192.5,
+        "yolo_mAP50": 0.9905,
+        "ocr_accuracy": 0.8222
+      },
+      "ONNX FP32 (CPU)": {
+        "total_size_mb": 17.9,
+        "e2e_latency_ms": 21.8,
+        "yolo_mAP50": 0.9874,
+        "ocr_accuracy": 0.8222
+      },
+      "ONNX INT8 (CPU)": {
+        "total_size_mb": 5.0,
+        "e2e_latency_ms": 48.7,
+        "yolo_mAP50": 0.9742,
+        "ocr_accuracy": 0.5833
+      }
+    }
+  }
+}
